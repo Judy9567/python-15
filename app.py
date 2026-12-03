@@ -1,5 +1,4 @@
 
-import json
 import os
 
 import streamlit as st
@@ -23,42 +22,6 @@ EMPTY_PROFILE = {
     "special": [],
     "special_none": False
 }
-
-# tags.json 尚未填入時，先使用 spec 已列出的選項；學院清單待補齊。
-DEFAULT_TAGS = {
-    "degree": ["大學部", "碩士班", "博士班", "在職專班"],
-    "grade": ["一年級", "二年級", "三年級", "四年級", "延修生"],
-    "college": [],
-    "special": [
-        "住宿生", "僑生", "外籍生", "陸生", "交換生", "雙主修或輔系",
-        "師培生", "原住民族學生", "弱勢助學"
-    ]
-}
-
-
-def load_tags():
-    """讀取標籤清單；檔案不存在或是空白佔位檔時使用暫定選項。"""
-    if os.path.exists(TAGS_PATH):
-        with open(TAGS_PATH, "r", encoding="utf-8") as file:
-            content = file.read()
-        if content.strip() != "":
-            return json.loads(content)
-    # 其他格式錯誤不攔截，讓資料問題明確顯示。
-    return DEFAULT_TAGS
-
-
-def make_select_options(values, selected):
-    """建立下拉選項，保留空白選項及 profile 中既有的值。"""
-    # 空字串代表使用者尚未設定此欄位。
-    options = [""]
-    for value in values:
-        if value not in options:
-            options.append(value)
-    # 標籤清單更新後，仍讓已儲存的舊值可被看見。
-    if selected and selected not in options:
-        options.append(selected)
-    return options
-
 
 def selected_option_index(options, selected):
     """回傳已儲存選項的位置；找不到時選擇空白項目。"""
@@ -222,18 +185,10 @@ def show_notice_card(area, notice, relevance):
 
 def main():
     """載入身分與示範公告，並暫時使用固定的查證及相關性結果。"""
-    st.set_page_config(page_title="校園公告小幫手", layout="wide")
-    st.title("校園公告小幫手")
+    st.set_page_config(page_title="公告翻譯機", layout="wide")
+    st.title("公告翻譯機｜這封信跟我有關嗎？")
 
-    # 空白的 tags.json 暫以空字典處理，避免解析空檔；有效檔案則由 load_json 讀取。
-    tags = {}
-    if os.path.exists(TAGS_PATH):
-        with open(TAGS_PATH, "r", encoding="utf-8") as file:
-            tags_content = file.read()
-        if tags_content.strip() != "":
-            tags = load_json(TAGS_PATH, {})
-    else:
-        tags = load_json(TAGS_PATH, {})
+    tags = load_json(TAGS_PATH, {})
 
     profile = load_json(PROFILE_PATH, EMPTY_PROFILE)
     profile = show_profile_form(tags, profile)
