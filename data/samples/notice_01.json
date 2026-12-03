@@ -1,0 +1,34 @@
+{
+  "title": "AI 創新應用主題挑戰賽報名",
+  "summary": "中大在學生可組隊報名，12/4 晚上 11:59 前填表並交提案簡報。",
+  "actions": [
+    "填寫報名表單",
+    "繳交 PowerPoint 提案簡報"
+  ],
+  "deadline": "2026-12-04",
+  "deadline_time": "23:59",
+  "deadline_evidence": "截止日期：115 年 12 月 4 日（五）晚上 23:59 前報名，同步繳交競賽資料。",
+  "other_dates": [
+    {
+      "date": "2026-12-11",
+      "label": "公告決賽名單",
+      "evidence": "115 年 12 月 11 日（五）公告決賽名單"
+    },
+    {
+      "date": "2026-12-30",
+      "label": "決賽 14:00–16:30",
+      "evidence": "決賽日期：115 年 12 月 30 日(三) 14:00-16:30"
+    }
+  ],
+  "location": null,
+  "source_office": "教務處課務組推廣教育",
+  "audience": {
+    "all_students": true,
+    "degree": [],
+    "grade": [],
+    "college": [],
+    "special": [],
+    "departments": [],
+    "note": "國立中央大學在學學生、國立中央大學附屬中壢高級中學在學學生"
+  }
+}
