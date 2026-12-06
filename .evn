@@ -1,0 +1,11 @@
+# 公告翻譯機 AI 服務設定
+# 助教確認服務種類後，請將 AI_PROVIDER 設為 azure 或 openai。
+# 目前尚未確認，因此先保留空白；填入服務種類及下方連線資訊後才能呼叫 AI。
+
+AI_PROVIDER=
+AI_ENDPOINT=
+AI_API_KEY=
+AI_MODEL=
+
+# 僅 Azure OpenAI 需要；若使用 OpenAI 可保留此行，不影響連線
+AZURE_API_VERSION=2024-10-21
