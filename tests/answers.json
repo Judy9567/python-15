@@ -1,0 +1,10 @@
+[
+  {
+    "id": "ann_001",
+    "assignee": "組員A",
+    "title": "公告標題",
+    "content": "公告內文...",
+    "expected_personas": ["persona_id_1", "persona_id_2"],
+    "expected_tags": ["管理學院", "獎學金"]
+  }
+]
